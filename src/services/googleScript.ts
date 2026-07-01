@@ -1,4 +1,5 @@
 import type { EnvironmentalMonthlyRecord } from '@/types/environmental'
+import { parseCoordinates } from '@/utils/geo'
 
 // Endpoint de escritura (Apps Script /exec) — usado por submitRecord
 const SCRIPT_URL =
@@ -67,6 +68,7 @@ function mapFlatRow(row: FlatRow): EnvironmentalMonthlyRecord {
     month,
     status: (row.status as EnvironmentalMonthlyRecord['status']) ?? 'submitted',
     location: row.ubicacion ?? null,
+    coordinates: parseCoordinates(row.ubicacion),
     timestamp: row.marca_temporal ?? row.fecha ?? null,
     energy: {
       consumptionKwh: n(row.energia_kwh),

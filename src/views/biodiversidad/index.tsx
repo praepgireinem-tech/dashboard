@@ -21,6 +21,7 @@ import type { ApexOptions } from 'apexcharts'
 import { useEnvironmentalData } from '@/hooks/useEnvironmentalData'
 
 const AppReactApexCharts = dynamic(() => import('@/libs/styles/AppReactApexCharts'))
+const TreesMap = dynamic(() => import('./TreesMap'), { ssr: false })
 
 function varPct(arr: number[], idx: number): number | null {
   if (idx < 1 || !arr[idx - 1]) return null
@@ -43,13 +44,13 @@ const BiodiversidadPage = () => {
     return <Alert severity='error'>No se pudo cargar la información: {state.message}</Alert>
   }
 
-  const { data, currentIdx } = state
+  const { data, currentIdx, records } = state
   const g = data.greenAreas
 
   const totalTrees = g.plantedTreesCount.reduce((a, b) => a + b, 0)
 
-  // Factor de captura: un árbol absorbe en promedio ~22 kg de CO₂ por año
-  const CO2_KG_PER_TREE_YEAR = 22
+  // Factor de captura: un árbol absorbe en promedio ~15 kg de CO₂ por año
+  const CO2_KG_PER_TREE_YEAR = 15
   const co2CapturedKgYear = totalTrees * CO2_KG_PER_TREE_YEAR
   const co2Display =
     co2CapturedKgYear >= 1000
@@ -153,6 +154,15 @@ const BiodiversidadPage = () => {
                 </div>
               ))}
             </div>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      <Grid item xs={12}>
+        <Card>
+          <CardHeader title='Árboles sembrados por ubicación' subheader='Coordenadas reportadas en cada registro' />
+          <CardContent sx={{ pt: 0 }}>
+            <TreesMap records={records} />
           </CardContent>
         </Card>
       </Grid>

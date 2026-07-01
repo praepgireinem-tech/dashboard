@@ -1,3 +1,5 @@
+import type { Coordinates } from '@/utils/geo'
+
 export type RecordStatus = 'draft' | 'submitted' | 'validated'
 
 export type EnergyData = {
@@ -39,6 +41,7 @@ export type EnvironmentalMonthlyRecord = {
   month: number
   status: RecordStatus
   location?: string | null
+  coordinates?: Coordinates | null
   timestamp?: string | null
   energy: EnergyData
   water: WaterData
